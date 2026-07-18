@@ -1,0 +1,44 @@
+# Transfer Entropy Cross-Asset Contagion -- pipeline configuration
+
+data:
+  source_ticker: "SPY"      # Asset X: leading candidate
+  target_ticker: "QQQ"      # Asset Y: lagging candidate
+  source_csv: "data/raw/SPY_1min.csv"
+  target_csv: "data/raw/QQQ_1min.csv"
+  regular_session_only: true
+  session_start: "09:30"
+  session_end: "16:00"
+
+dvi:
+  window: 5                 # bars used in the rolling DVI (order-flow proxy)
+
+transfer_entropy:
+  k: 4                       # KSG neighbor count
+  source_embed_dim: 1        # kx
+  target_embed_dim: 1        # ky
+  embed_lag: 1
+  horizon: 5                 # bars ahead for Y_future (matches forward_return_horizon)
+  rolling_window: 150        # picked via scripts/tune_window_size.py on real SPY/QQQ DVI --
+                              # std of the signal flattens noticeably by window=150
+  rolling_step: 5
+  noise_std: 1.0e-10
+  random_state: 42
+
+lstm:
+  seq_len: 30
+  hidden_size: 64
+  num_layers: 2
+  dropout: 0.2
+  lr: 0.001
+  weight_decay: 1.0e-5
+  batch_size: 128
+  epochs: 50
+  patience: 8
+
+splits:
+  train_frac: 0.6
+  val_frac: 0.2
+  test_frac: 0.2
+
+target:
+  forward_return_horizon: 5   # bars ahead, i.e. 5-minute forward return

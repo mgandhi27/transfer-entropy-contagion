@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Data (raw market data should never be committed -- licensing + size)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+
+# Model artifacts
+*.pt
+*.pth
+checkpoints/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
